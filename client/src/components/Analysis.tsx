@@ -14,6 +14,7 @@ import FrameDetailModal from "./FrameDetailModal";
 interface AnalysisProps {
     hasVideo: boolean;
     onRunAnalysis: () => void;
+    onSeekToTimestamp?: (timestamp: number) => void;
     analysisResult: AnalysisResult | null;
     videoUrl?: string;
 }
@@ -21,6 +22,7 @@ interface AnalysisProps {
 export default function Analysis({
     hasVideo,
     onRunAnalysis,
+    onSeekToTimestamp,
     analysisResult,
     videoUrl,
 }: AnalysisProps) {

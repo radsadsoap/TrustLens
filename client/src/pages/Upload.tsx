@@ -94,6 +94,9 @@ export default function Upload() {
                 <Analysis
                     hasVideo={!!videoUrl}
                     onRunAnalysis={handleRunAnalysis}
+                    onSeekToTimestamp={(timestamp) =>
+                        videoPlayerRef.current?.seekTo(timestamp)
+                    }
                     analysisResult={analysisResult}
                     videoUrl={videoUrl || undefined}
                 />
