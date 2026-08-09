@@ -72,8 +72,6 @@ export default function DocsNav() {
         }
     };
 
-    const activeIndex = sections.findIndex((s) => s.id === activeSection);
-
     return (
         <div className="w-1/4 border-l border-white overflow-y-auto bg-black flex flex-col">
             {/* Header */}

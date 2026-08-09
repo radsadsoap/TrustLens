@@ -1,9 +1,4 @@
-import {
-    X,
-    PlayCircleIcon,
-    WarningCircle,
-    FilmStripIcon,
-} from "@phosphor-icons/react";
+import { X, PlayCircleIcon, FilmStripIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, useCallback } from "react";
 import type { FrameAnalysis } from "../services/api";
 

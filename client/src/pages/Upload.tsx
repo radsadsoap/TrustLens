@@ -10,7 +10,6 @@ export default function Upload() {
     const videoPlayerRef = useRef<VideoPlayerHandle>(null);
     const [videoFile, setVideoFile] = useState<File | null>(null);
     const [videoUrl, setVideoUrl] = useState<string | null>(null);
-    const [videoId, setVideoId] = useState<string | null>(null);
     const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(
         null,
     );
@@ -18,7 +17,6 @@ export default function Upload() {
     const handleVideoUpload = (file: File) => {
         setVideoFile(file);
         setVideoUrl(URL.createObjectURL(file));
-        setVideoId(null);
         setAnalysisResult(null);
     };
 
@@ -50,7 +48,6 @@ export default function Upload() {
         }
         try {
             const response = await apiService.uploadVideo(videoFile);
-            setVideoId(response.video_id);
             await apiService.triggerAnalysis(response.video_id);
             pollAnalysisResult(response.video_id);
         } catch (error) {
@@ -68,7 +65,6 @@ export default function Upload() {
     const handleChangeVideo = () => {
         setVideoFile(null);
         setVideoUrl(null);
-        setVideoId(null);
         setAnalysisResult(null);
     };
 
