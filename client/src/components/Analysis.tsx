@@ -15,7 +15,6 @@ interface AnalysisProps {
     hasVideo: boolean;
     onRunAnalysis: () => void;
     analysisResult: AnalysisResult | null;
-    onSeekToTimestamp?: (timestamp: number) => void;
     videoUrl?: string;
 }
 
@@ -23,7 +22,6 @@ export default function Analysis({
     hasVideo,
     onRunAnalysis,
     analysisResult,
-    onSeekToTimestamp,
     videoUrl,
 }: AnalysisProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);

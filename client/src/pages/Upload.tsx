@@ -68,12 +68,6 @@ export default function Upload() {
         setAnalysisResult(null);
     };
 
-    const handleSeekToTimestamp = (timestamp: number) => {
-        if (videoPlayerRef.current) {
-            videoPlayerRef.current.seekTo(timestamp);
-        }
-    };
-
     return (
         <main className="flex w-full flex-1 gap-6 overflow-hidden bg-black font-mono px-4">
             <div className="flex-1 flex min-w-0">
@@ -101,7 +95,6 @@ export default function Upload() {
                     hasVideo={!!videoUrl}
                     onRunAnalysis={handleRunAnalysis}
                     analysisResult={analysisResult}
-                    onSeekToTimestamp={handleSeekToTimestamp}
                     videoUrl={videoUrl || undefined}
                 />
             </div>
