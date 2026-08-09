@@ -1,9 +1,6 @@
 import {
     ShareNetworkIcon,
-    CheckCircle,
     WarningCircle,
-    Clock,
-    SpinnerGap,
     PlayCircleIcon,
     EyeIcon,
     LightningIcon,
@@ -55,101 +52,6 @@ export default function Analysis({
             ro.disconnect();
         };
     }, [analysisResult, checkScrollable]);
-
-    const formatTime = (seconds: number) => {
-        const mins = Math.floor(seconds / 60);
-        const secs = Math.floor(seconds % 60);
-        return `${mins}:${secs.toString().padStart(2, "0")}`;
-    };
-
-    const getResultColor = (result?: string) => {
-        switch (result) {
-            case "real":
-                return "text-green-400";
-            case "fake":
-                return "text-red-400";
-            case "uncertain":
-                return "text-yellow-400";
-            default:
-                return "text-gray-400";
-        }
-    };
-
-    const getResultBgColor = (result?: string) => {
-        switch (result) {
-            case "real":
-                return "bg-green-500/10 border-green-500/30";
-            case "fake":
-                return "bg-red-500/10 border-red-500/30";
-            case "uncertain":
-                return "bg-yellow-500/10 border-yellow-500/30";
-            default:
-                return "bg-gray-500/10 border-gray-500/30";
-        }
-    };
-
-    const getResultIcon = (result?: string) => {
-        switch (result) {
-            case "real":
-                return (
-                    <CheckCircle
-                        size={32}
-                        className="text-green-400"
-                        weight="duotone"
-                    />
-                );
-            case "fake":
-                return (
-                    <WarningCircle
-                        size={32}
-                        className="text-red-400"
-                        weight="duotone"
-                    />
-                );
-            case "uncertain":
-                return (
-                    <Clock
-                        size={32}
-                        className="text-yellow-400"
-                        weight="duotone"
-                    />
-                );
-            default:
-                return null;
-        }
-    };
-
-    const renderProgressBar = (
-        label: string,
-        value: number,
-        isDanger: boolean = false,
-    ) => {
-        const percentage = Math.round(value * 100);
-        const colorClass = isDanger
-            ? percentage > 50
-                ? "bg-red-500"
-                : "bg-yellow-500"
-            : percentage > 50
-              ? "bg-green-500"
-              : "bg-yellow-500";
-
-        return (
-            <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-xs">
-                    <span className="text-gray-400">{label}</span>
-                    <span className="font-semibold text-white">
-                        {percentage}%
-                    </span>
-                </div>
-                <div className="w-full bg-gray-800/50 rounded-full h-2 overflow-hidden">
-                    <div
-                        className={`h-full ${colorClass} transition-all duration-500`}
-                        style={{ width: `${percentage}%` }}
-                    />
-                </div>
-            </div>
-        );
-    };
 
     const renderStatus = () => {
         if (!analysisResult) return null;
@@ -475,6 +377,15 @@ export default function Analysis({
                                     </div>
                                     <button
                                         onClick={() => {
+                                            const firstFake =
+                                                analysisResult.suspicious_frames?.find(
+                                                    (f) => f.is_fake,
+                                                );
+                                            if (firstFake) {
+                                                onSeekToTimestamp?.(
+                                                    firstFake.timestamp,
+                                                );
+                                            }
                                             setSelectedFrameIndex(0);
                                             setIsModalOpen(true);
                                         }}
